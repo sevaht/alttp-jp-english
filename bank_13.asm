@@ -5593,7 +5593,9 @@ GFX_38:
 
 ;===================================================================================================
 
-GFX_39:
+; [ENG-GFX] JP menu-bg sheet $39 repointed at the US linoleum (GFX_39, usgfx.asm);
+; this JP data is no longer referenced.
+UNREACHABLE_GFX_39:
 #_13C1EF: db $37 ; Repeat byte
 #_13C1F0: db $00
 #_13C1F1: db $02 ; Raw block

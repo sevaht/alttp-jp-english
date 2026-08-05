@@ -439,9 +439,9 @@ NoIRQThread:
 #_008200: LDA.w $0128
 #_008203: BEQ .IRQ_inactive
 
-#_008205: LDA.w TIMEUP
-
-#_008208: LDA.b #$38
+; [ENG-FS] V-IRQ active block -> relocated handler in bank $2C (us_menu.asm).
+#_008205: JML EN_IRQActiveHandler
+#_008209: db $38
 #_00820A: STA.w VTIMEL
 #_00820D: STZ.w VTIMEH
 
@@ -679,7 +679,7 @@ IRQ:
 EraseTilemaps_bg3:
 #_008333: REP #$20
 
-#_008335: LDA.w #$0188
+#_008335: LDA.w #$00A9 ; [ENG-FS] US BG3 blank tile (was $0188 hex-pattern glyph)
 #_008338: STA.b $02
 
 #_00833A: LDA.w #$007F
@@ -1407,7 +1407,8 @@ InitializeMemoryAndSRAM:
 #_0087E7: STA.l $7EC500 ; writes RGB: #000000
 #_0087EB: STA.l $701FFE ; not selecting any save file
 
-#_0087EF: LDA.l $7003E1
+; [ENG-FS] migrate foreign save slots before the $3E1 sanity check (us_menu.asm).
+#_0087EF: JML EN_MigrateAtBoot
 #_0087F3: CMP.w #$55AA
 #_0087F6: BEQ .sram1_valid
 
@@ -2327,7 +2328,7 @@ NMI_UploadBG3Text:
 #_008CFD: LDA.b #$7F
 #_008CFF: STA.w DMA0ADDRB
 
-#_008D02: LDX.w #$0780
+#_008D02: LDX.w #$07E0 ; [ENG-TEXT] US 126-tile text box (was $0780 / 120)
 #_008D05: STX.w DMA0SIZE
 
 #_008D08: LDA.b #$01
@@ -12425,7 +12426,7 @@ LoadFileSelectGraphics:
 
 ;---------------------------------------------------------------------------------------------------
 
-#_00E557: LDA.b #$7E
+#_00E557: LDA.b #TheFont>>16
 #_00E559: STA.b $02
 
 #_00E55B: REP #$30
@@ -12433,10 +12434,10 @@ LoadFileSelectGraphics:
 #_00E55D: LDA.w #$7000 ; VRAM $E000
 #_00E560: STA.w VMADDR
 
-#_00E563: LDA.w #$7E2000
+#_00E563: LDA.w #TheFont
 #_00E566: STA.b $00
 
-#_00E568: LDX.w #$0CFF
+#_00E568: LDX.w #(TheFont_end-TheFont)/2-1
 
 .next_a
 #_00E56B: LDA.b [$00]
@@ -12481,7 +12482,7 @@ LoadFileSelectGraphics:
 
 ;===================================================================================================
 
-TransferFontToVRAM:
+UNREACHABLE_TransferFontToVRAM:
 #_00E596: LDA.b #$02
 #_00E598: STA.w OBSEL
 

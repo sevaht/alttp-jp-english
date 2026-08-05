@@ -3,15 +3,76 @@
 
 org $278000
 ; file-select US palette overlay + data.
+; File-select palette overlay: JP and US differ in four CGRAM rows (5, 7, 9,
+; 11). Runs the stock US load, then overlays those four rows from
+; USFS_Palette (a US-ROM palette slice placed right after this routine). The
+; file-select's one JSL repoints here directly, so this label stays
+; unprefixed (no EN_).
+;
+; Row 5 looks unneeded at a glance: the file-select loads dungeon set $06
+; (byte-identical between US and JP) while this row's overlay data is set
+; $03. But removing it was tested and it turned the wooden file-select
+; borders the wrong color, so the runtime load is more involved than that
+; static read suggests -- keep all four rows.
+USFS_PaletteLoadForFileSelect:
+    #_278000: JSL PaletteLoadForFileSelect    ; stock US load (JP palette for FS rows)
+    #_278004: PHP                             ; preserve caller's processor mode (M/X)
+    #_278005: REP #$30                        ; 16-bit A AND index
+    #_278007: PHB
+    #_278008: PHK
+    #_278009: PLB
+    #_27800A: LDX.w #$0000
+.row5
+    #_27800D: LDA.l USFS_Palette+$00,X
+    #_278011: STA.l $7EC3A2,X                 ; buffer A (compose)
+    #_278015: STA.l $7EC5A2,X                 ; buffer B (NMI DMA source)
+    #_278019: INX
+    #_27801A: INX
+    #_27801B: CPX.w #$000E
+    #_27801E: BNE .row5
+    #_278020: LDX.w #$0000
+.row7
+    #_278023: LDA.l USFS_Palette+$0E,X
+    #_278027: STA.l $7EC3E2,X
+    #_27802B: STA.l $7EC5E2,X
+    #_27802F: INX
+    #_278030: INX
+    #_278031: CPX.w #$000E
+    #_278034: BNE .row7
+    #_278036: LDX.w #$0000
+.row9
+    #_278039: LDA.l USFS_Palette+$1C,X
+    #_27803D: STA.l $7EC422,X
+    #_278041: STA.l $7EC622,X
+    #_278045: INX
+    #_278046: INX
+    #_278047: CPX.w #$000E
+    #_27804A: BNE .row9
+    #_27804C: LDX.w #$0000
+.row11
+    #_27804F: LDA.l USFS_Palette+$2A,X
+    #_278053: STA.l $7EC462,X
+    #_278057: STA.l $7EC662,X
+    #_27805B: INX
+    #_27805C: INX
+    #_27805D: CPX.w #$000E
+    #_278060: BNE .row11
+    #_278062: LDA.w #$0000                    ; row 14 color 15 -> black (US)
+    #_278065: STA.l $7EC4DE
+    #_278069: STA.l $7EC6DE
+    #_27806D: PLB
+    #_27806E: PLP
+    #_27806F: RTL
+
 ; Four US file-select palettes (colors 1-7 each), CGRAM-row order 5, 7, 9, 11.
 USFS_Palette:
-#_278000: incbin "bin/gfx/us_palette.bin"
+#_278070: incbin "bin/gfx/us_palette.bin"
 
 
 ;===================================================================================================
-; FREE ROM: 0x7FC8
+; FREE ROM: 0x7F58
 ;===================================================================================================
-NULL_278038:
-#_278038: padbyte $FF
+NULL_2780A8:
+#_2780A8: padbyte $FF
 pad $27FFFF
 #_27FFFF: db $FF

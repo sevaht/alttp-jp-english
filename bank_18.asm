@@ -4449,7 +4449,8 @@ GFX_DB:
 
 ;===================================================================================================
 
-GFX_DC:
+; [ENG-GFX] JP menu-font sheet $69 repointed at the US font (GFX_DC, usgfx.asm).
+UNREACHABLE_GFX_DC:
 #_18A807: db $22 ; Repeat byte
 #_18A808: db $FF
 #_18A809: db $0C ; Raw block
@@ -5321,7 +5322,8 @@ GFX_DC:
 ;===================================================================================================
 
 GFX_71:
-GFX_DD:
+; [ENG-GFX] JP $6A repointed at the US font (GFX_DD, usgfx.asm); data stays live via GFX_71.
+UNREACHABLE_GFX_DD:
 #_18AE3E: db $0C ; Raw block
 #_18AE3F: db $EF, $FF, $87, $FF, $DD, $FF, $83, $FF
 #_18AE47: db $55, $FF, $6D, $FF, $9B

@@ -17,6 +17,8 @@ pad $20E595
 #_20E595: db $FF
 
 ; bank-$00 TransferFontToVRAM (mirror of JP $00E596).
+; [ENG-GFX] Uploads TheFont (font.2bpp) to VRAM $E000 -- the US form (JP uploaded a $7E2000 VWF buffer).
+TransferFontToVRAM:
 EN_TransferFontToVRAM:
 #_20E596: LDA.b #$02
 #_20E598: STA.w OBSEL
@@ -24,7 +26,7 @@ EN_TransferFontToVRAM:
 #_20E59B: LDA.b #$80
 #_20E59D: STA.w VMAIN
 
-#_20E5A0: LDA.b #$7E
+#_20E5A0: LDA.b #TheFont>>16
 #_20E5A2: STA.b $02
 
 #_20E5A4: REP #$30
@@ -32,10 +34,10 @@ EN_TransferFontToVRAM:
 #_20E5A6: LDA.w #$7000 ; VRAM $E000
 #_20E5A9: STA.w VMADDR
 
-#_20E5AC: LDA.w #$7E2000
+#_20E5AC: LDA.w #TheFont
 #_20E5AF: STA.b $00
 
-#_20E5B1: LDX.w #$0FFF
+#_20E5B1: LDX.w #(TheFont_end-TheFont)/2-1
 
 .next
 #_20E5B4: LDA.b [$00]

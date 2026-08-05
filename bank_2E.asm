@@ -13,7 +13,9 @@ pad $2EC43F
 ; Text ENGINE, mirror-placed from US bank_0E $0EC440.
 ;===================================================================================================
 
+RenderText:
 EN_RenderText:
+#Module0E_02_RenderText:
 #EN_Module0E_02_RenderText:
 #_2EC440: PHB
 #_2EC441: PHK
@@ -298,7 +300,7 @@ EN_ParseText_WritePlayerName:
 ;---------------------------------------------------------------------------------------------------
 
 .not_terminator_a
-#_2EC5C2: LDA.l $7003D9,X
+#_2EC5C2: LDA.l $7003D5,X
 #_2EC5C6: PHA
 
 #_2EC5C7: AND.w #$000F
@@ -385,7 +387,10 @@ EN_ParseText_WritePlayerName:
 #_2EC638: RTS
 
 ;===================================================================================================
-; I hate this thing...
+; [ENG-NAME] Names are entered on the US file-select screen, so they
+; store native US character codes. This is the stock US
+; RenderText_FilterName (maps name-entry codes to VWF glyph codes,
+; I/i and '!' special cases + the lowercase-encode branch).
 ;===================================================================================================
 EN_RenderText_FilterName:
 #_2EC639: CMP.b #$5F ; legit characters
@@ -2064,8 +2069,8 @@ EN_RenderText_IgnoreThis:
 pool EN_RenderText_Choose2HighOr3
 
 .arrow_messages
-#_2ECE7F: dw $000B ; MESSAGE 000B
-#_2ECE81: dw $000C ; MESSAGE 000C
+#_2ECE7F: dw $018B    ; [ENG-TEXT] cursor prompt 1 (see CreateMessagePointers) ; MESSAGE 000B
+#_2ECE81: dw $018C    ; [ENG-TEXT] cursor prompt 2 ; MESSAGE 000C
 
 pool off
 
@@ -3142,6 +3147,7 @@ EN_TextCommandLengths:
 
 ;===================================================================================================
 
+CreateMessagePointers:
 EN_CreateMessagePointers:
 #_2ED3EB: PHB
 #_2ED3EC: PHK
@@ -3156,20 +3162,32 @@ EN_CreateMessagePointers:
 #_2ED3F7: STA.b $00
 
 #_2ED3F9: LDX.w #$0000
-; [ENG-TEXT] reserved: see CreateMessagePointers init
-#_2ED3FC: BRL +7
-#_2ED3FF: db $EA, $EA, $EA, $EA, $EA, $EA, $EA
+#_2ED3FC: LDA.w #$0002 ; [ENG-TEXT] US-only msgs to give high IDs
+#_2ED3FF: STA.b $04    ; ($0B/$0C: the Choose2High cursor prompts)
+#_2ED401: LDA.w #$04A1 ; first high slot -> ID $18B ($18B * 3)
+#_2ED404: STA.b $06
 
 ;---------------------------------------------------------------------------------------------------
 
 .next_message
-; [ENG-TEXT] reserved: see CreateMessagePointers check
-#_2ED406: BRL +34
-#_2ED409: db $EA, $EA, $EA, $EA, $EA, $EA, $EA, $EA
-#_2ED411: db $EA, $EA, $EA, $EA, $EA, $EA, $EA, $EA
-#_2ED419: db $EA, $EA, $EA, $EA, $EA, $EA, $EA, $EA
-#_2ED421: db $EA, $EA, $EA, $EA, $EA, $EA, $EA, $EA
-#_2ED429: db $EA, $EA
+#_2ED406: CPX.w #$0021 ; [ENG-TEXT] slot for ID $0B, where the
+#_2ED409: BNE .store   ; two US-only prompts fall...
+#_2ED40B: LDA.b $04    ; ...divert them to $18B/$18C, then let
+#_2ED40D: BEQ .store   ; the real msg $0B take this slot
+#_2ED40F: PHX
+#_2ED410: LDX.b $06        ; the $18B/$18C table slot
+#_2ED412: LDA.b $00
+#_2ED414: STA.l $7F71C0,X
+#_2ED418: LDA.b $01
+#_2ED41A: STA.l $7F71C1,X
+#_2ED41E: PLX              ; keep the real ID index put
+#_2ED41F: LDA.b $06
+#_2ED421: CLC
+#_2ED422: ADC.w #$0003     ; next high slot
+#_2ED425: STA.b $06
+#_2ED427: DEC.b $04
+#_2ED429: BRA .next_byte   ; walk msg; don't consume an ID
+.store
 #_2ED42B: LDA.b $00
 #_2ED42D: STA.l $7F71C0,X
 
@@ -3242,168 +3260,168 @@ pad $2EDA67
 
 ; credits region, mirror of JP $0EDA68.
 EN_Credits_CharacterToTile:
-#_2EDA68: dw $399F ; 0x00 - A red
-#_2EDA6A: dw $39B0 ; 0x01 - B red
-#_2EDA6C: dw $39B1 ; 0x02 - C red
-#_2EDA6E: dw $39B4 ; 0x03 - D red
-#_2EDA70: dw $39B5 ; 0x04 - E red
-#_2EDA72: dw $39B6 ; 0x05 - F red
-#_2EDA74: dw $39B7 ; 0x06 - G red
-#_2EDA76: dw $39DC ; 0x07 - H red
-#_2EDA78: dw $39DD ; 0x08 - I red
-#_2EDA7A: dw $39DE ; 0x09 - J red
-#_2EDA7C: dw $39DF ; 0x0A - K red
-#_2EDA7E: dw $39F0 ; 0x0B - L red
-#_2EDA80: dw $39F1 ; 0x0C - M red
-#_2EDA82: dw $39F2 ; 0x0D - N red
-#_2EDA84: dw $39F3 ; 0x0E - O red
-#_2EDA86: dw $39F4 ; 0x0F - P red
-#_2EDA88: dw $39F5 ; 0x10 - Q red
-#_2EDA8A: dw $39F6 ; 0x11 - R red
-#_2EDA8C: dw $39F7 ; 0x12 - S red
-#_2EDA8E: dw $39F8 ; 0x13 - T red
-#_2EDA90: dw $39F9 ; 0x14 - U red
-#_2EDA92: dw $39FA ; 0x15 - V red
-#_2EDA94: dw $39FB ; 0x16 - W red
-#_2EDA96: dw $39FC ; 0x17 - X red
-#_2EDA98: dw $39FD ; 0x18 - Y red
-#_2EDA9A: dw $39FE ; 0x19 - Z red
-#_2EDA9C: dw $2D9F ; 0x1A - A yellow
-#_2EDA9E: dw $2DB0 ; 0x1B - B yellow
-#_2EDAA0: dw $2DB1 ; 0x1C - C yellow
-#_2EDAA2: dw $2DB4 ; 0x1D - D yellow
-#_2EDAA4: dw $2DB5 ; 0x1E - E yellow
-#_2EDAA6: dw $2DB6 ; 0x1F - F yellow
-#_2EDAA8: dw $2DB7 ; 0x20 - G yellow
-#_2EDAAA: dw $2DDC ; 0x21 - H yellow
-#_2EDAAC: dw $2DDD ; 0x22 - I yellow
-#_2EDAAE: dw $2DDE ; 0x23 - J yellow
-#_2EDAB0: dw $2DDF ; 0x24 - K yellow
-#_2EDAB2: dw $2DF0 ; 0x25 - L yellow
-#_2EDAB4: dw $2DF1 ; 0x26 - M yellow
-#_2EDAB6: dw $2DF2 ; 0x27 - N yellow
-#_2EDAB8: dw $2DF3 ; 0x28 - O yellow
-#_2EDABA: dw $2DF4 ; 0x29 - P yellow
-#_2EDABC: dw $2DF5 ; 0x2A - Q yellow
-#_2EDABE: dw $2DF6 ; 0x2B - R yellow
-#_2EDAC0: dw $2DF7 ; 0x2C - S yellow
-#_2EDAC2: dw $2DF8 ; 0x2D - T yellow
-#_2EDAC4: dw $2DF9 ; 0x2E - U yellow
-#_2EDAC6: dw $2DFA ; 0x2F - V yellow
-#_2EDAC8: dw $2DFB ; 0x30 - W yellow
-#_2EDACA: dw $2DFC ; 0x31 - X yellow
-#_2EDACC: dw $2DFD ; 0x32 - Y yellow
-#_2EDACE: dw $2DFE ; 0x33 - Z yellow
-#_2EDAD0: dw $2DA9 ; 0x34 - , yellow
-#_2EDAD2: dw $2DB9 ; 0x35 - ' yellow
-#_2EDAD4: dw $2DBA ; 0x36 - - yellow
-#_2EDAD6: dw $2DBB ; 0x37 - . yellow
-#_2EDAD8: dw $299F ; 0x38 - A green
-#_2EDADA: dw $29B0 ; 0x39 - B green
-#_2EDADC: dw $29B1 ; 0x3A - C green
-#_2EDADE: dw $29B4 ; 0x3B - D green
-#_2EDAE0: dw $29B5 ; 0x3C - E green
-#_2EDAE2: dw $29B6 ; 0x3D - F green
-#_2EDAE4: dw $29B7 ; 0x3E - G green
-#_2EDAE6: dw $29DC ; 0x3F - H green
-#_2EDAE8: dw $29DD ; 0x40 - I green
-#_2EDAEA: dw $29DE ; 0x41 - J green
-#_2EDAEC: dw $29DF ; 0x42 - K green
-#_2EDAEE: dw $29F0 ; 0x43 - L green
-#_2EDAF0: dw $29F1 ; 0x44 - M green
-#_2EDAF2: dw $29F2 ; 0x45 - N green
-#_2EDAF4: dw $29F3 ; 0x46 - O green
-#_2EDAF6: dw $29F4 ; 0x47 - P green
-#_2EDAF8: dw $29F5 ; 0x48 - Q green
-#_2EDAFA: dw $29F6 ; 0x49 - R green
-#_2EDAFC: dw $29F7 ; 0x4A - S green
-#_2EDAFE: dw $29F8 ; 0x4B - T green
-#_2EDB00: dw $29F9 ; 0x4C - U green
-#_2EDB02: dw $29FA ; 0x4D - V green
-#_2EDB04: dw $29FB ; 0x4E - W green
-#_2EDB06: dw $29FC ; 0x4F - X green
-#_2EDB08: dw $29FD ; 0x50 - Y green
-#_2EDB0A: dw $29FE ; 0x51 - Z green
-#_2EDB0C: dw $29BC ; 0x52 - • green
-#_2EDB0E: dw $3D40 ; 0x53 - 0 top
-#_2EDB10: dw $3D41 ; 0x54 - 1 top
-#_2EDB12: dw $3D42 ; 0x55 - 2 top
-#_2EDB14: dw $3D43 ; 0x56 - 3 top
-#_2EDB16: dw $3D44 ; 0x57 - 4 top
-#_2EDB18: dw $3D45 ; 0x58 - 5 top
-#_2EDB1A: dw $3D46 ; 0x59 - 6 top
-#_2EDB1C: dw $3D47 ; 0x5A - 7 top
-#_2EDB1E: dw $3D48 ; 0x5B - 8 top
-#_2EDB20: dw $3D49 ; 0x5C - 9 top
-#_2EDB22: dw $3D4A ; 0x5D - A top
-#_2EDB24: dw $3D4B ; 0x5E - B top
-#_2EDB26: dw $3D4C ; 0x5F - C top
-#_2EDB28: dw $3D4D ; 0x60 - D top
-#_2EDB2A: dw $3D4E ; 0x61 - E top
-#_2EDB2C: dw $3D4F ; 0x62 - F top
-#_2EDB2E: dw $3D60 ; 0x63 - G top
-#_2EDB30: dw $3D61 ; 0x64 - H top
-#_2EDB32: dw $3D62 ; 0x65 - I top
-#_2EDB34: dw $3D63 ; 0x66 - J top
-#_2EDB36: dw $3D64 ; 0x67 - K top
-#_2EDB38: dw $3D65 ; 0x68 - L top
-#_2EDB3A: dw $3D66 ; 0x69 - M top
-#_2EDB3C: dw $3D67 ; 0x6A - N top
-#_2EDB3E: dw $3D68 ; 0x6B - O top
-#_2EDB40: dw $3D69 ; 0x6C - P top
-#_2EDB42: dw $3D6A ; 0x6D - Q top
-#_2EDB44: dw $3D6B ; 0x6E - R top
-#_2EDB46: dw $3D6C ; 0x6F - S top
-#_2EDB48: dw $3D6D ; 0x70 - T top
-#_2EDB4A: dw $3D6E ; 0x71 - U top
-#_2EDB4C: dw $3D6F ; 0x72 - V top
-#_2EDB4E: dw $3D80 ; 0x73 - W top
-#_2EDB50: dw $3D81 ; 0x74 - X top
-#_2EDB52: dw $3D82 ; 0x75 - Y top
-#_2EDB54: dw $3D83 ; 0x76 - Z top
-#_2EDB56: dw $3DA8 ; 0x77 - ' top
-#_2EDB58: dw $3D87 ; 0x78 - ! top
-#_2EDB5A: dw $3D50 ; 0x79 - 0 bottom
-#_2EDB5C: dw $3D51 ; 0x7A - 1 bottom
-#_2EDB5E: dw $3D52 ; 0x7B - 2 bottom
-#_2EDB60: dw $3D53 ; 0x7C - 3 bottom
-#_2EDB62: dw $3D54 ; 0x7D - 4 bottom
-#_2EDB64: dw $3D55 ; 0x7E - 5 bottom
-#_2EDB66: dw $3D56 ; 0x7F - 6 bottom
-#_2EDB68: dw $3D57 ; 0x80 - 7 bottom
-#_2EDB6A: dw $3D58 ; 0x81 - 8 bottom
-#_2EDB6C: dw $3D59 ; 0x82 - 9 bottom
-#_2EDB6E: dw $3D5A ; 0x83 - A bottom
-#_2EDB70: dw $3D5B ; 0x84 - B bottom
-#_2EDB72: dw $3D5C ; 0x85 - C bottom
-#_2EDB74: dw $3D5D ; 0x86 - D bottom
-#_2EDB76: dw $3D5E ; 0x87 - E bottom
-#_2EDB78: dw $3D5F ; 0x88 - F bottom
-#_2EDB7A: dw $3D70 ; 0x89 - G bottom
-#_2EDB7C: dw $3D71 ; 0x8A - H bottom
-#_2EDB7E: dw $3D72 ; 0x8B - I bottom
-#_2EDB80: dw $3D73 ; 0x8C - J bottom
-#_2EDB82: dw $3D74 ; 0x8D - K bottom
-#_2EDB84: dw $3D75 ; 0x8E - L bottom
-#_2EDB86: dw $3D76 ; 0x8F - M bottom
-#_2EDB88: dw $3D77 ; 0x90 - N bottom
-#_2EDB8A: dw $3D78 ; 0x91 - O bottom
-#_2EDB8C: dw $3D79 ; 0x92 - P bottom
-#_2EDB8E: dw $3D7A ; 0x93 - Q bottom
-#_2EDB90: dw $3D7B ; 0x94 - R bottom
-#_2EDB92: dw $3D7C ; 0x95 - S bottom
-#_2EDB94: dw $3D7D ; 0x96 - T bottom
-#_2EDB96: dw $3D7E ; 0x97 - U bottom
-#_2EDB98: dw $3D7F ; 0x98 - V bottom
-#_2EDB9A: dw $3D90 ; 0x99 - W bottom
-#_2EDB9C: dw $3D91 ; 0x9A - X bottom
-#_2EDB9E: dw $3D92 ; 0x9B - Y bottom
-#_2EDBA0: dw $3D93 ; 0x9C - Z bottom
-#_2EDBA2: dw $3DB8 ; 0x9D - ' bottom
-#_2EDBA4: dw $3D97 ; 0x9E - ! bottom
+#_2EDA68: dw $38C7 ; 0x00 - A red
+#_2EDA6A: dw $38C8 ; 0x01 - B red
+#_2EDA6C: dw $38C9 ; 0x02 - C red
+#_2EDA6E: dw $38CA ; 0x03 - D red
+#_2EDA70: dw $38CB ; 0x04 - E red
+#_2EDA72: dw $38CC ; 0x05 - F red
+#_2EDA74: dw $38CD ; 0x06 - G red
+#_2EDA76: dw $38CE ; 0x07 - H red
+#_2EDA78: dw $38CF ; 0x08 - I red
+#_2EDA7A: dw $38D7 ; 0x09 - J red
+#_2EDA7C: dw $38D8 ; 0x0A - K red
+#_2EDA7E: dw $38D9 ; 0x0B - L red
+#_2EDA80: dw $38DA ; 0x0C - M red
+#_2EDA82: dw $38DB ; 0x0D - N red
+#_2EDA84: dw $38DC ; 0x0E - O red
+#_2EDA86: dw $38DD ; 0x0F - P red
+#_2EDA88: dw $38DE ; 0x10 - Q red
+#_2EDA8A: dw $38DF ; 0x11 - R red
+#_2EDA8C: dw $38E0 ; 0x12 - S red
+#_2EDA8E: dw $38E1 ; 0x13 - T red
+#_2EDA90: dw $38E2 ; 0x14 - U red
+#_2EDA92: dw $38E3 ; 0x15 - V red
+#_2EDA94: dw $38E4 ; 0x16 - W red
+#_2EDA96: dw $38F0 ; 0x17 - X red
+#_2EDA98: dw $38F1 ; 0x18 - Y red
+#_2EDA9A: dw $38F2 ; 0x19 - Z red
+#_2EDA9C: dw $2CC7 ; 0x1A - A yellow
+#_2EDA9E: dw $2CC8 ; 0x1B - B yellow
+#_2EDAA0: dw $2CC9 ; 0x1C - C yellow
+#_2EDAA2: dw $2CCA ; 0x1D - D yellow
+#_2EDAA4: dw $2CCB ; 0x1E - E yellow
+#_2EDAA6: dw $2CCC ; 0x1F - F yellow
+#_2EDAA8: dw $2CCD ; 0x20 - G yellow
+#_2EDAAA: dw $2CCE ; 0x21 - H yellow
+#_2EDAAC: dw $2CCF ; 0x22 - I yellow
+#_2EDAAE: dw $2CD7 ; 0x23 - J yellow
+#_2EDAB0: dw $2CD8 ; 0x24 - K yellow
+#_2EDAB2: dw $2CD9 ; 0x25 - L yellow
+#_2EDAB4: dw $2CDA ; 0x26 - M yellow
+#_2EDAB6: dw $2CDB ; 0x27 - N yellow
+#_2EDAB8: dw $2CDC ; 0x28 - O yellow
+#_2EDABA: dw $2CDD ; 0x29 - P yellow
+#_2EDABC: dw $2CDE ; 0x2A - Q yellow
+#_2EDABE: dw $2CDF ; 0x2B - R yellow
+#_2EDAC0: dw $2CE0 ; 0x2C - S yellow
+#_2EDAC2: dw $2CE1 ; 0x2D - T yellow
+#_2EDAC4: dw $2CE2 ; 0x2E - U yellow
+#_2EDAC6: dw $2CE3 ; 0x2F - V yellow
+#_2EDAC8: dw $2CE4 ; 0x30 - W yellow
+#_2EDACA: dw $2CF0 ; 0x31 - X yellow
+#_2EDACC: dw $2CF1 ; 0x32 - Y yellow
+#_2EDACE: dw $2CF2 ; 0x33 - Z yellow
+#_2EDAD0: dw $2CE5 ; 0x34 - , yellow
+#_2EDAD2: dw $2CF5 ; 0x35 - ' yellow
+#_2EDAD4: dw $2CF3 ; 0x36 - - yellow
+#_2EDAD6: dw $2CF4 ; 0x37 - . yellow
+#_2EDAD8: dw $28C7 ; 0x38 - A green
+#_2EDADA: dw $28C8 ; 0x39 - B green
+#_2EDADC: dw $28C9 ; 0x3A - C green
+#_2EDADE: dw $28CA ; 0x3B - D green
+#_2EDAE0: dw $28CB ; 0x3C - E green
+#_2EDAE2: dw $28CC ; 0x3D - F green
+#_2EDAE4: dw $28CD ; 0x3E - G green
+#_2EDAE6: dw $28CE ; 0x3F - H green
+#_2EDAE8: dw $28CF ; 0x40 - I green
+#_2EDAEA: dw $28D7 ; 0x41 - J green
+#_2EDAEC: dw $28D8 ; 0x42 - K green
+#_2EDAEE: dw $28D9 ; 0x43 - L green
+#_2EDAF0: dw $28DA ; 0x44 - M green
+#_2EDAF2: dw $28DB ; 0x45 - N green
+#_2EDAF4: dw $28DC ; 0x46 - O green
+#_2EDAF6: dw $28DD ; 0x47 - P green
+#_2EDAF8: dw $28DE ; 0x48 - Q green
+#_2EDAFA: dw $28DF ; 0x49 - R green
+#_2EDAFC: dw $28E0 ; 0x4A - S green
+#_2EDAFE: dw $28E1 ; 0x4B - T green
+#_2EDB00: dw $28E2 ; 0x4C - U green
+#_2EDB02: dw $28E3 ; 0x4D - V green
+#_2EDB04: dw $28E4 ; 0x4E - W green
+#_2EDB06: dw $28F0 ; 0x4F - X green
+#_2EDB08: dw $28F1 ; 0x50 - Y green
+#_2EDB0A: dw $28F2 ; 0x51 - Z green
+#_2EDB0C: dw $28D6 ; 0x52 - • green
+#_2EDB0E: dw $3CE6 ; 0x53 - 0 top
+#_2EDB10: dw $3CE7 ; 0x54 - 1 top
+#_2EDB12: dw $3CE8 ; 0x55 - 2 top
+#_2EDB14: dw $3CE9 ; 0x56 - 3 top
+#_2EDB16: dw $3CEA ; 0x57 - 4 top
+#_2EDB18: dw $3CEB ; 0x58 - 5 top
+#_2EDB1A: dw $3CEC ; 0x59 - 6 top
+#_2EDB1C: dw $3CED ; 0x5A - 7 top
+#_2EDB1E: dw $3CEE ; 0x5B - 8 top
+#_2EDB20: dw $3CEF ; 0x5C - 9 top
+#_2EDB22: dw $3C00 ; 0x5D - A top
+#_2EDB24: dw $3C01 ; 0x5E - B top
+#_2EDB26: dw $3C02 ; 0x5F - C top
+#_2EDB28: dw $3C03 ; 0x60 - D top
+#_2EDB2A: dw $3C04 ; 0x61 - E top
+#_2EDB2C: dw $3C05 ; 0x62 - F top
+#_2EDB2E: dw $3C06 ; 0x63 - G top
+#_2EDB30: dw $3C07 ; 0x64 - H top
+#_2EDB32: dw $3CAF ; 0x65 - I top
+#_2EDB34: dw $3C09 ; 0x66 - J top
+#_2EDB36: dw $3C0A ; 0x67 - K top
+#_2EDB38: dw $3C0B ; 0x68 - L top
+#_2EDB3A: dw $3C0C ; 0x69 - M top
+#_2EDB3C: dw $3C0D ; 0x6A - N top
+#_2EDB3E: dw $3C0E ; 0x6B - O top
+#_2EDB40: dw $3C0F ; 0x6C - P top
+#_2EDB42: dw $3C20 ; 0x6D - Q top
+#_2EDB44: dw $3C21 ; 0x6E - R top
+#_2EDB46: dw $3C22 ; 0x6F - S top
+#_2EDB48: dw $3C23 ; 0x70 - T top
+#_2EDB4A: dw $3C24 ; 0x71 - U top
+#_2EDB4C: dw $3C25 ; 0x72 - V top
+#_2EDB4E: dw $3C26 ; 0x73 - W top
+#_2EDB50: dw $3C27 ; 0x74 - X top
+#_2EDB52: dw $3C28 ; 0x75 - Y top
+#_2EDB54: dw $3C29 ; 0x76 - Z top
+#_2EDB56: dw $3CA1 ; 0x77 - ' top
+#_2EDB58: dw $3C6E ; 0x78 - ! top
+#_2EDB5A: dw $3CF6 ; 0x79 - 0 bottom
+#_2EDB5C: dw $3CF7 ; 0x7A - 1 bottom
+#_2EDB5E: dw $3CF8 ; 0x7B - 2 bottom
+#_2EDB60: dw $3CF9 ; 0x7C - 3 bottom
+#_2EDB62: dw $3CFA ; 0x7D - 4 bottom
+#_2EDB64: dw $3CFB ; 0x7E - 5 bottom
+#_2EDB66: dw $3CFC ; 0x7F - 6 bottom
+#_2EDB68: dw $3CFD ; 0x80 - 7 bottom
+#_2EDB6A: dw $3CFE ; 0x81 - 8 bottom
+#_2EDB6C: dw $3CFF ; 0x82 - 9 bottom
+#_2EDB6E: dw $3C10 ; 0x83 - A bottom
+#_2EDB70: dw $3C11 ; 0x84 - B bottom
+#_2EDB72: dw $3C12 ; 0x85 - C bottom
+#_2EDB74: dw $3C13 ; 0x86 - D bottom
+#_2EDB76: dw $3C14 ; 0x87 - E bottom
+#_2EDB78: dw $3C15 ; 0x88 - F bottom
+#_2EDB7A: dw $3C16 ; 0x89 - G bottom
+#_2EDB7C: dw $3C17 ; 0x8A - H bottom
+#_2EDB7E: dw $3CBF ; 0x8B - I bottom
+#_2EDB80: dw $3C19 ; 0x8C - J bottom
+#_2EDB82: dw $3C1A ; 0x8D - K bottom
+#_2EDB84: dw $3C1B ; 0x8E - L bottom
+#_2EDB86: dw $3C1C ; 0x8F - M bottom
+#_2EDB88: dw $3C1D ; 0x90 - N bottom
+#_2EDB8A: dw $3C1E ; 0x91 - O bottom
+#_2EDB8C: dw $3C1F ; 0x92 - P bottom
+#_2EDB8E: dw $3C30 ; 0x93 - Q bottom
+#_2EDB90: dw $3C31 ; 0x94 - R bottom
+#_2EDB92: dw $3C32 ; 0x95 - S bottom
+#_2EDB94: dw $3C33 ; 0x96 - T bottom
+#_2EDB96: dw $3C34 ; 0x97 - U bottom
+#_2EDB98: dw $3C35 ; 0x98 - V bottom
+#_2EDB9A: dw $3C36 ; 0x99 - W bottom
+#_2EDB9C: dw $3C37 ; 0x9A - X bottom
+#_2EDB9E: dw $3C38 ; 0x9B - Y bottom
+#_2EDBA0: dw $3C39 ; 0x9C - Z bottom
+#_2EDBA2: dw $3CB1 ; 0x9D - ' bottom
+#_2EDBA4: dw $3C7E ; 0x9E - ! bottom
 
 EN_CreditsBlankFillTile:
-#_2EDBA6: dw $3D88 ; 0x9F - blank
+#_2EDBA6: dw $3CA9 ; 0x9F - blank
 
 pool EN_CreditsTextLine
 
@@ -4769,8 +4787,8 @@ pad $2EE7DB
 pool EN_Credits_AddNextAttribution
 
 .digits
-#_2EE7DC: dw $3D40
-#_2EE7DE: dw $3D50
+#_2EE7DC: dw $3CE6
+#_2EE7DE: dw $3CF6
 
 .stats_data_offset
 #_2EE7E0: dw $0002 ; $7EF3E5
@@ -5036,7 +5054,7 @@ EN_Credits_AddNextAttribution:
 
 #_2EE922: PLB
 
-#_2EE923: RTS
+#_2EE923: RTL
 
 
 ; credits region, mirror of JP $0EE924.
@@ -5470,13 +5488,46 @@ EN_Credits_AddEndingSequenceText:
 
 #_2EED59: PLB
 
-#_2EED5A: RTS
+#_2EED5A: RTL
 
 
 ;===================================================================================================
-; FREE ROM: 0x12A5
+; FREE ROM: 0x817
 ;===================================================================================================
 NULL_2EED5B:
 #_2EED5B: padbyte $FF
+pad $2EF571
+#_2EF571: db $FF
+
+; Hook: DecompressFontGFX (mirror of JP $0EF572).
+; [ENG-FSFONT] JP's DecompressFontGFX VWF-rendered the JP font into $7E2000; the US ROM has no
+; such routine -- its text font is the plain 2bpp TheFont, uploaded to VRAM $E000 by
+; TransferFontToVRAM. No decompression needed.
+DecompressFontGFX:
+EN_DecompressFontGFX:
+#_2EF572: RTL ; US isn't compressed
+
+
+;===================================================================================================
+; FREE ROM: 0x73F
+;===================================================================================================
+NULL_2EF573:
+#_2EF573: padbyte $FF
+pad $2EFCB1
+#_2EFCB1: db $FF
+
+; Hook: BuildSomeTextMasks (mirror of JP $0EFCB2).
+; [ENG-TEXT] BuildSomeTextMasks is a no-op here (masks come from the PerformVWFing tables);
+; keep the hook so its JP callers land somewhere valid.
+BuildSomeTextMasks:
+EN_BuildSomeTextMasks:
+#_2EFCB2: RTL
+
+
+;===================================================================================================
+; FREE ROM: 0x34D
+;===================================================================================================
+NULL_2EFCB3:
+#_2EFCB3: padbyte $FF
 pad $2EFFFF
 #_2EFFFF: db $FF

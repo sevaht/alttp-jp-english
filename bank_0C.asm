@@ -9144,7 +9144,7 @@ FileSelect_FairyY:
 
 ;---------------------------------------------------------------------------------------------------
 
-Module01_FileSelect:
+UNREACHABLE_Module01_FileSelect:
 #_0CCC6C: STZ.b $E4
 #_0CCC6E: STZ.b $E5
 #_0CCC70: STZ.b $EA
@@ -9567,7 +9567,7 @@ FileSelect_HandleInput:
 
 #_0CCE89: SEP #$20
 
-#_0CCE8B: BRL CopySaveToWRAM
+#_0CCE8B: BRL UNREACHABLE_CopySaveToWRAM
 
 ;---------------------------------------------------------------------------------------------------
 
@@ -9613,7 +9613,7 @@ FileSelect_HandleInput:
 
 ;===================================================================================================
 
-CopySaveToWRAM:
+UNREACHABLE_CopySaveToWRAM:
 #_0CCEB2: LDX.b #$0F
 
 #_0CCEB4: LDA.b #$00
@@ -9707,7 +9707,7 @@ CopySaveToWRAM:
 
 ;===================================================================================================
 
-Module02_CopyFile:
+UNREACHABLE_Module02_CopyFile:
 #_0CCF4A: STZ.w $0B9D
 
 #_0CCF4D: LDA.b $11
@@ -10576,7 +10576,7 @@ KILL_OK_FileNameStripesAdjustment:
 
 ;===================================================================================================
 
-Module03_KILLFile:
+UNREACHABLE_Module03_KILLFile:
 #_0CD35F: LDA.b $11
 #_0CD361: JSL JumpTableLong
 #_0CD365: dl ReinitializeFileSelectGraphics
@@ -11514,7 +11514,7 @@ FileSelect_DrawDeaths:
 
 ;===================================================================================================
 
-Module04_NameFile:
+UNREACHABLE_Module04_NameFile:
 #_0CD755: LDA.b $11
 #_0CD757: JSL JumpTableLong
 #_0CD75B: dl NameFile_EraseSave
@@ -12340,7 +12340,7 @@ NameFile_DrawSelectedCharacter:
 
 ;===================================================================================================
 
-IntroLogoTilemap:
+UNREACHABLE_IntroLogoTilemap:
 #_0CDCC7: dw $0010, $7E47 ; VRAM $2000 | 1920 bytes | Fixed horizontal
 #_0CDCCB: dw $0976
 
@@ -12383,7 +12383,7 @@ IntroLogoTilemap:
 
 ;===================================================================================================
 
-FileSelectTilemap:
+UNREACHABLE_FileSelectTilemap:
 #_0CDDE8: dw $6260, $3700 ; VRAM $C0C4 | 56 bytes | Horizontal
 #_0CDDEC: dw $1D8A, $0188, $1D69, $0188, $1D65, $0188, $1D4A, $0188
 #_0CDDFC: dw $1D82, $0188, $1D4E, $0188, $1D6B, $0188, $0188, $1D6C
@@ -12451,7 +12451,7 @@ FileSelectNamesTilemap:
 
 ;===================================================================================================
 
-FileSelectKILLFileTilemap:
+UNREACHABLE_FileSelectKILLFileTilemap:
 #_0CDFFE: dw $6760, $2100 ; VRAM $C0CE | 34 bytes | Horizontal
 #_0CE002: dw $1D8A, $0188, $1D64, $0188, $1D62, $0188, $1D65, $0188
 #_0CE012: dw $1D65, $0188, $1D04, $0188, $1D89, $0188, $1D07, $0188
@@ -12524,7 +12524,7 @@ KILLFile_BlankNameStripes:
 
 ;===================================================================================================
 
-FileSelectCopyFileTilemap:
+UNREACHABLE_FileSelectCopyFileTilemap:
 #_0CE224: dw $6860, $1D00 ; VRAM $C0D0 | 30 bytes | Horizontal
 #_0CE228: dw $1D8A, $0188, $1CAC, $0188, $1D23, $0188, $1D89, $0188
 #_0CE238: dw $1D04, $0188, $1D89, $0188, $1D07, $0188, $1D8B
@@ -12640,7 +12640,7 @@ CopyFile_TargetHeaderStripes:
 
 ;===================================================================================================
 
-NamePlayerTilemap:
+UNREACHABLE_NamePlayerTilemap:
 #_0CE415: dw $0010, $7E41 ; VRAM $2000 | 384 bytes | Fixed horizontal
 #_0CE419: dw $0890
 
