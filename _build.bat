@@ -1,10 +1,17 @@
-type nul >alttp_reasm.sfc
+REM _build.bat -- assemble the English ROM (Windows; `make` also works and
+REM produces the same output). This ONLY assembles; extract the ROM-derived
+REM binaries first:
+REM   1. place alttp.sfc (JP 1.0) and alttp-us.sfc (US) in this directory
+REM   2. python3 binextract.py     (extracts bin/gfx/* (JP + US), bin/brr/* (JP))
+REM   3. _build.bat                (-> alttp-english.sfc)
 
-asarmon -wnoW1006 -wnoW1030 --fix-checksum=off main.asm alttp_reasm.sfc
+type nul >alttp-english.sfc
 
-certutil -hashfile alttp_reasm.sfc md5
+asarmon -wnoW1006 -wnoW1030 --fix-checksum=on main.asm alttp-english.sfc
+
+certutil -hashfile alttp-english.sfc md5
 
 @echo Expected:
-@echo 03a63945398191337e896e5771f77173
+@echo 4262af84c98d1adeba6306ee6b30f31c
 
 pause
