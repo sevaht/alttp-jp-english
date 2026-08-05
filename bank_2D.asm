@@ -3,12 +3,52 @@
 
 org $2D8000
 ;===================================================================================================
-; FREE ROM: 0x6177
+; FREE ROM: 0x6100
 ;===================================================================================================
 NULL_2D8000:
 #_2D8000: padbyte $FF
-pad $2DE176
-#_2DE176: db $FF
+pad $2DE0FF
+#_2DE0FF: db $FF
+
+; item-menu @ $2DE100.
+EN_UpdateBottleMenu:
+#_2DE100: PHB
+#_2DE101: PHK
+#_2DE102: PLB
+#_2DE103: JMP.w EN_UpdateBottleMenu_body
+EN_DrawAbilityText:
+#_2DE106: PHB
+#_2DE107: PHK
+#_2DE108: PLB
+#_2DE109: JMP.w EN_DrawAbilityText_body
+EN_SetLiftText:
+#_2DE10C: PHB
+#_2DE10D: PHK
+#_2DE10E: PLB
+#_2DE10F: JMP.w EN_SetLiftText_body
+EN_DrawEquippedYItem:
+#_2DE112: PHB
+#_2DE113: PHK
+#_2DE114: PLB
+#_2DE115: JMP.w EN_DrawEquippedYItem_body
+
+
+;===================================================================================================
+; FREE ROM: 0x5F
+;===================================================================================================
+NULL_2DE118:
+#_2DE118: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+#_2DE120: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+#_2DE128: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+#_2DE130: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+#_2DE138: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+#_2DE140: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+#_2DE148: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+#_2DE150: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+#_2DE158: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+#_2DE160: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+#_2DE168: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+#_2DE170: db $FF, $FF, $FF, $FF, $FF, $FF, $FF
 
 ; item-menu @ $2DE177.
 EN_BottleMenuCursorPosition:
@@ -247,28 +287,29 @@ EN_UpdateBottleMenu_body:
 #_2DE2F7: LDA.b #$22
 #_2DE2F9: STA.w $0116
 
-#_2DE2FC: RTS
+#_2DE2FC: PLB
+#_2DE2FD: RTL
 
 
 ;===================================================================================================
-; FREE ROM: 0x75
+; FREE ROM: 0x74
 ;===================================================================================================
-NULL_2DE2FD:
-#_2DE2FD: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-#_2DE305: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-#_2DE30D: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-#_2DE315: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-#_2DE31D: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-#_2DE325: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-#_2DE32D: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-#_2DE335: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-#_2DE33D: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-#_2DE345: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-#_2DE34D: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-#_2DE355: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-#_2DE35D: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-#_2DE365: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-#_2DE36D: db $FF, $FF, $FF, $FF, $FF
+NULL_2DE2FE:
+#_2DE2FE: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+#_2DE306: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+#_2DE30E: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+#_2DE316: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+#_2DE31E: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+#_2DE326: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+#_2DE32E: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+#_2DE336: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+#_2DE33E: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+#_2DE346: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+#_2DE34E: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+#_2DE356: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+#_2DE35E: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+#_2DE366: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+#_2DE36E: db $FF, $FF, $FF, $FF
 
 ; item-menu @ $2DE372.
 EN_DrawMenuIcon:
@@ -487,26 +528,27 @@ EN_DrawAbilityText_body:
 
 #_2DE7B4: SEP #$30
 
-#_2DE7B6: RTS
+#_2DE7B6: PLB
+#_2DE7B7: RTL
 
 
 ;===================================================================================================
-; FREE ROM: 0x63
+; FREE ROM: 0x62
 ;===================================================================================================
-NULL_2DE7B7:
-#_2DE7B7: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-#_2DE7BF: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-#_2DE7C7: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-#_2DE7CF: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-#_2DE7D7: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-#_2DE7DF: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-#_2DE7E7: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-#_2DE7EF: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-#_2DE7F7: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-#_2DE7FF: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-#_2DE807: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-#_2DE80F: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-#_2DE817: db $FF, $FF, $FF
+NULL_2DE7B8:
+#_2DE7B8: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+#_2DE7C0: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+#_2DE7C8: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+#_2DE7D0: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+#_2DE7D8: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+#_2DE7E0: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+#_2DE7E8: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+#_2DE7F0: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+#_2DE7F8: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+#_2DE800: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+#_2DE808: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+#_2DE810: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+#_2DE818: db $FF, $FF
 
 ; item-menu @ $2DE81A.
 EN_SetLiftText_body:
@@ -551,14 +593,15 @@ EN_SetLiftText_body:
 #_2DE859: LDA.w EN_AbilityText_lifts+18,X
 #_2DE85C: STA.w $15D0
 
-#_2DE85F: RTS
+#_2DE85F: PLB
+#_2DE860: RTL
 
 
 ;===================================================================================================
-; FREE ROM: 0x2DA
+; FREE ROM: 0x2D9
 ;===================================================================================================
-NULL_2DE860:
-#_2DE860: padbyte $FF
+NULL_2DE861:
+#_2DE861: padbyte $FF
 pad $2DEB39
 #_2DEB39: db $FF
 
@@ -867,14 +910,15 @@ EN_DrawEquippedYItem_body:
 .exit
 #_2DECE6: SEP #$30
 
-#_2DECE8: RTS
+#_2DECE8: PLB
+#_2DECE9: RTL
 
 
 ;===================================================================================================
-; FREE ROM: 0x4E0
+; FREE ROM: 0x4DF
 ;===================================================================================================
-NULL_2DECE9:
-#_2DECE9: padbyte $FF
+NULL_2DECEA:
+#_2DECEA: padbyte $FF
 pad $2DF1C8
 #_2DF1C8: db $FF
 
@@ -980,10 +1024,8 @@ EN_ItemMenuNameText_Mirror:
 #_2DF5A9: dw $255C, $2550, $2556, $2558, $2552, $24F5, $24F5, $24F5 ; 
 #_2DF5B9: dw $24F5, $24F5, $255C, $2558, $2561, $2561, $255E, $2561 ; magic mirror
 
-; [ENG-ITEM] reserved: JP's Mirror slot is 4 rows (US
-; has 2); the full build fills these with the copies.
-#_2DF5C9: dw $FFFF, $FFFF, $FFFF, $FFFF, $FFFF, $FFFF, $FFFF, $FFFF
-#_2DF5D9: dw $FFFF, $FFFF, $FFFF, $FFFF, $FFFF, $FFFF, $FFFF, $FFFF
+#_2DF5C9: dw $255C, $2550, $2556, $2558, $2552, $24F5, $24F5, $24F5 ; 
+#_2DF5D9: dw $24F5, $24F5, $255C, $2558, $2561, $2561, $255E, $2561 ; magic mirror
 EN_ItemMenuNameText_Bow:
 #_2DF5E9: dw $24F5, $24F5, $24F5, $24F5, $24F5, $24F5, $24F5, $24F5 ; 
 #_2DF5F9: dw $256B, $256C, $256E, $256F, $257C, $257D, $257E, $257F ; bow and arrows
@@ -1186,8 +1228,8 @@ EN_AbilityText:
 #_2DF9A1: dw $2CF5, $2CF5, $2CF5, $2CF5, $2CF5 ; 
 #_2DF9AB: dw $2CF5, $2D63, $2D50, $2D5B, $2D5A ; talk
 
-#_2DF9B5: dw $207F, $207F, $207F, $207F, $207F ; nothing
-#_2DF9BF: dw $207F, $207F, $207F, $207F, $207F ; nothing
+#_2DF9B5: dw $2CF5, $2CF5, $207F, $207F, $207F ; nothing
+#_2DF9BF: dw $2CF5, $2CF5, $207F, $207F, $207F ; nothing
 
 #_2DF9C9: dw $2CF5, $2CF5, $2C2E, $2CF5, $2CF5 ; 
 #_2DF9D3: dw $2D5F, $2D64, $2D5B, $2D5B, $2CF5 ; pull

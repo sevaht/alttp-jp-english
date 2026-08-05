@@ -3,12 +3,15 @@
 
 org $268000
 ; US graphics sheets (menu/HUD + file-select).
+GFX_DC:
 EN_GFX_DC:
 #_268000: incbin "bin/gfx/us_gfx_dc.2bppc"
 
+GFX_DD:
 EN_GFX_DD:
 #_268613: incbin "bin/gfx/us_gfx_dd.2bppc"
 
+GFX_39:
 EN_GFX_39:
 #_268A46: incbin "bin/gfx/us_gfx_39.3bppc"
 

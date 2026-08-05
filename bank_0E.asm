@@ -10539,7 +10539,7 @@ Credits_SyncBGScrolls:
 
 ;===================================================================================================
 
-pool Credits_AddNextAttribution
+pool UNREACHABLE_Credits_AddNextAttribution
 
 .digits
 #_0EE7DC: dw $3D40
@@ -10566,7 +10566,7 @@ pool off
 ;---------------------------------------------------------------------------------------------------
 ; $C8 = credits vram
 ;---------------------------------------------------------------------------------------------------
-Credits_AddNextAttribution:
+UNREACHABLE_Credits_AddNextAttribution:
 #_0EE7FC: PHB
 #_0EE7FD: PHK
 #_0EE7FE: PLB
@@ -10816,7 +10816,7 @@ Credits_AddNextAttribution:
 
 ;===================================================================================================
 
-pool Credits_AddEndingSequenceText
+pool UNREACHABLE_Credits_AddEndingSequenceText
 
 .chargfx
 
@@ -11148,7 +11148,7 @@ pool off
 
 ;---------------------------------------------------------------------------------------------------
 
-Credits_AddEndingSequenceText:
+UNREACHABLE_Credits_AddEndingSequenceText:
 #_0EECE2: PHB
 #_0EECE3: PHK
 #_0EECE4: PLB
@@ -11388,15 +11388,27 @@ Credits_HangForever:
 ;===================================================================================================
 ; FREE ROM: 0x15
 ;===================================================================================================
-NULL_0EEDFB:
-#_0EEDFB: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-#_0EEE03: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-#_0EEE0B: db $FF, $FF, $FF, $FF, $FF
+; [ENG-REDIRECT] Landing pads: the real routines run in bank $2E (english/en_credits.asm).
+; They keep the JP entry-point names so unmodified same-bank JSR callers land here and
+; forward across the bank with a register-transparent JSL/RTS bridge (an argument in
+; A/X/Y passes straight through); the JP originals are preserved above as UNREACHABLE_*.
+Credits_AddNextAttribution:
+#_0EEDFB: JSL EN_Credits_AddNextAttribution
+#_0EEDFF: RTS
+Credits_AddEndingSequenceText:
+#_0EEE00: JSL EN_Credits_AddEndingSequenceText
+#_0EEE04: RTS
+;===================================================================================================
+; FREE ROM: 0xB
+;===================================================================================================
+NULL_0EEE05:
+#_0EEE05: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+#_0EEE0D: db $FF, $FF, $FF
 
 ;===================================================================================================
 
-RenderText:
-#Module0E_02_RenderText:
+UNREACHABLE_RenderText:
+#UNREACHABLE_Module0E_02_RenderText:
 #_0EEE10: PHB
 #_0EEE11: PHK
 #_0EEE12: PLB
@@ -12876,7 +12888,7 @@ RenderText_DecompressAndDrawSingle:
 
 ;===================================================================================================
 
-DecompressFontGFX:
+UNREACHABLE_DecompressFontGFX:
 #_0EF572: REP #$30
 
 #_0EF574: LDX.w #$0000
@@ -14472,7 +14484,7 @@ RenderText_DrawACharacter:
 ; I don't know the theory behind this, but it counts bits kinda.
 ; Takes a cumsum of every bit in this table, and I'm not sure why.
 ;===================================================================================================
-BuildSomeTextMasks:
+UNREACHABLE_BuildSomeTextMasks:
 #_0EFCB2: PHB
 
 #_0EFCB3: LDA.b #$7F

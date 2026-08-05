@@ -13857,7 +13857,7 @@ ExtendedTextCommandLengths:
 
 ;===================================================================================================
 
-CreateMessagePointers:
+UNREACHABLE_CreateMessagePointers:
 #_1CF37A: PHB
 #_1CF37B: PHK
 #_1CF37C: PLB

@@ -6384,28 +6384,44 @@ CalculateEquipmentOffsetX:
 ;===================================================================================================
 ; FREE ROM: 0xA3
 ;===================================================================================================
-NULL_0DAFDD:
-#_0DAFDD: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-#_0DAFE5: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-#_0DAFED: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-#_0DAFF5: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-#_0DAFFD: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-#_0DB005: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-#_0DB00D: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-#_0DB015: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-#_0DB01D: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-#_0DB025: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-#_0DB02D: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-#_0DB035: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-#_0DB03D: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-#_0DB045: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-#_0DB04D: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-#_0DB055: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-#_0DB05D: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-#_0DB065: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-#_0DB06D: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-#_0DB075: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
-#_0DB07D: db $FF, $FF, $FF
+; [ENG-REDIRECT] Landing pads: the real routines run in bank $2D (english/en_item_menu.asm).
+; They keep the JP entry-point names so unmodified same-bank JSR callers land here and
+; forward across the bank with a register-transparent JSL/RTS bridge (an argument in
+; A/X/Y passes straight through); the JP originals are preserved above as UNREACHABLE_*.
+UpdateBottleMenu:
+#_0DAFDD: JSL EN_UpdateBottleMenu
+#_0DAFE1: RTS
+DrawAbilityText:
+#_0DAFE2: JSL EN_DrawAbilityText
+#_0DAFE6: RTS
+SetLiftText:
+#_0DAFE7: JSL EN_SetLiftText
+#_0DAFEB: RTS
+DrawEquippedYItem:
+#_0DAFEC: JSL EN_DrawEquippedYItem
+#_0DAFF0: RTS
+;===================================================================================================
+; FREE ROM: 0x8F
+;===================================================================================================
+NULL_0DAFF1:
+#_0DAFF1: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+#_0DAFF9: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+#_0DB001: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+#_0DB009: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+#_0DB011: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+#_0DB019: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+#_0DB021: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+#_0DB029: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+#_0DB031: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+#_0DB039: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+#_0DB041: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+#_0DB049: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+#_0DB051: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+#_0DB059: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+#_0DB061: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+#_0DB069: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+#_0DB071: db $FF, $FF, $FF, $FF, $FF, $FF, $FF, $FF
+#_0DB079: db $FF, $FF, $FF, $FF, $FF, $FF, $FF
 
 ;===================================================================================================
 ; hmwo oooo
@@ -14693,7 +14709,7 @@ BottleMenuCursorPosition:
 
 ;===================================================================================================
 
-UpdateBottleMenu:
+UNREACHABLE_UpdateBottleMenu:
 #_0DE17F: REP #$30
 
 #_0DE181: LDX.w #$0000
@@ -15605,7 +15621,7 @@ DrawEquippedItemBox:
 
 ;===================================================================================================
 
-DrawAbilityText:
+UNREACHABLE_DrawAbilityText:
 #_0DE6B6: REP #$30
 
 #_0DE6B8: LDX.w #$0000
@@ -15855,7 +15871,7 @@ DrawAbilityIcons:
 ;===================================================================================================
 ; Changes our ability text to LIFT2 (A=0000) or LIFT3 (A=0001)
 ;===================================================================================================
-SetLiftText:
+UNREACHABLE_SetLiftText:
 #_0DE81A: STA.b $00 ; X = (4*A+1)*4 = 20*A
 
 #_0DE81C: ASL A
@@ -16223,7 +16239,7 @@ DrawCrystalsWindow:
 
 ;===================================================================================================
 
-DrawEquippedYItem:
+UNREACHABLE_DrawEquippedYItem:
 #_0DEB3A: REP #$30
 
 #_0DEB3C: LDA.w $0202

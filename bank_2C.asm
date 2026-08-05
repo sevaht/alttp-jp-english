@@ -16,16 +16,14 @@ EN_FileSelect_InitializeGFX:
 
 #_2C8011: LDA.b #$02
 #_2C8013: STA.w $0AA9
-
-#_2C8016: STZ.w $0AB6
-; [ENG-FS] reserved: see FileSelect_InitializeGFX>0AB6
-#_2C8019: BRL +2
-#_2C801C: db $EA, $EA
+#_2C8016: LDA.b #$06
+#_2C8018: STA.w $0AB6
+#_2C801B: STA.w $0710
 
 #_2C801E: JSL PaletteLoad_UnderworldSet
 #_2C8022: JSL PaletteLoad_OWBG3
+#_2C8026: LDA.b #$00
 
-#_2C8026: LDA.b #$01
 #_2C8028: STA.w $0AB2
 
 #_2C802B: JSL PaletteLoad_HUD
@@ -37,9 +35,8 @@ EN_FileSelect_InitializeGFX:
 
 #_2C8037: LDA.b #$23
 #_2C8039: STA.w $0AA1
-; [ENG-FS] reserved: see FileSelect_InitializeGFX>0AA1
-#_2C803C: BRL +2
-#_2C803F: db $EA, $EA
+#_2C803C: LDA.b #$51
+#_2C803E: STA.w $0AA2
 
 #_2C8041: JSL LoadDefaultGraphics
 #_2C8045: JSL InitializeTilesets
@@ -218,20 +215,20 @@ EN_NameFile_EraseSave:
 
 #_2C8130: LDA.b #$01
 #_2C8132: STA.w $0128
+#_2C8135: STZ.w $0B10
 
-#_2C8135: STZ.w $0B12
-#_2C8138: STZ.w $0B10
+#_2C8138: STZ.w $0B12
 #_2C813B: STZ.w $0B15
 
 #_2C813E: STZ.w $00CA
 #_2C8141: STZ.w $00CC
 
-#_2C8144: LDA.b #$3E
+#_2C8144: LDA.b #$83
 #_2C8146: STA.w $0B11
 
 #_2C8149: REP #$30
 
-#_2C814B: LDA.w #$019C
+#_2C814B: LDA.w #$01F0
 #_2C814E: STA.w $0630
 
 #_2C8151: STZ.b $E4
@@ -269,10 +266,9 @@ EN_NameFile_EraseSave:
 
 #_2C8180: LDX.w $0200
 
-#_2C8183: LDA.w #$018C
-; [ENG-FS] reserved: see NameFile_EraseSave>7003D9
-#_2C8186: BRL +5
-#_2C8189: db $EA, $EA, $EA, $EA, $EA
+#_2C8183: LDA.w #$00A9
+#_2C8186: STA.l $7003D5,X
+#_2C818A: STA.l $7003D7,X
 #_2C818E: STA.l $7003D9,X
 #_2C8192: STA.l $7003DB,X
 #_2C8196: STA.l $7003DD,X
@@ -281,6 +277,7 @@ EN_NameFile_EraseSave:
 #_2C819E: SEP #$30
 
 #_2C81A0: RTL
+IntroLogoTilemap:
 EN_IntroLogoTilemap:
 #_2C81A1: dw $0010, $7E47 ; VRAM $2000 | 1920 bytes | Fixed horizontal
 #_2C81A5: dw $0976
@@ -348,6 +345,7 @@ EN_FileSelect_FairyY:
 #_2CCD7A: db $8A ; File 3
 #_2CCD7B: db $AF ; Copy
 #_2CCD7C: db $BF ; KILL
+Module01_FileSelect:
 EN_Module01_FileSelect:
 #_2CCD7D: STZ.b $E4
 #_2CCD7F: STZ.b $E5
@@ -391,7 +389,7 @@ EN_ReinitializeFileSelectGraphics:
 
 #_2CCDFE: JSL EnableForceBlank
 #_2CCE02: JSL EraseTilemaps_bg3
-#_2CCE06: JSL PaletteLoadForFileSelect
+#_2CCE06: JSL USFS_PaletteLoadForFileSelect
 
 #_2CCE0A: INC.b $15
 #_2CCE0C: INC.b $11
@@ -599,7 +597,7 @@ EN_FileSelect_HandleInput:
 #_2CCEEC: LDA.l SaveFileCopyOffsets,X
 #_2CCEF0: TAX
 
-#_2CCEF1: LDA.l $7003E5,X
+#_2CCEF1: LDA.l $7003E1,X
 #_2CCEF5: CMP.w #$55AA
 #_2CCEF8: BNE .no_name
 
@@ -772,6 +770,7 @@ EN_FileSelect_HandleInput:
 
 .exit
 #_2CCFBA: RTL
+CopySaveToWRAM:
 EN_CopySaveToWRAM:
 #_2CCFBB: LDX.b #$0F
 
@@ -863,6 +862,7 @@ EN_CopySaveToWRAM:
 #_2CD04F: STZ.w $0AB2
 
 #_2CD052: RTL
+Module02_CopyFile:
 EN_Module02_CopyFile:
 #_2CD053: STZ.w $0B9D
 
@@ -1059,7 +1059,7 @@ EN_CopyFile_SelectionAndBlinker:
 #_2CD16B: STA.b $02
 
 .next_letter
-#_2CD16D: LDA.l $7003D9,X
+#_2CD16D: LDA.l $7003D5,X
 #_2CD171: CLC
 #_2CD172: ADC.w #$1800
 #_2CD175: STA.w $1002,Y
@@ -1335,7 +1335,7 @@ EN_CopyFile_TargetSelectionAndBlink:
 #_2CD2CB: TAX
 
 .next_letter
-#_2CD2CC: LDA.l $7003D9,X
+#_2CD2CC: LDA.l $7003D5,X
 #_2CD2D0: CLC
 #_2CD2D1: ADC.w #$1800
 #_2CD2D4: STA.w $1006,Y
@@ -1645,6 +1645,7 @@ EN_KILL_OK_stripes:
 EN_KILL_OK_FileNameStripesAdjustment:
 #_2CD483: db $00 ; File 1
 #_2CD484: db $0C ; File 2
+Module03_KILLFile:
 EN_Module03_KILLFile:
 #_2CD485: LDA.b $11
 #_2CD487: JSL JumpTableLong
@@ -2013,7 +2014,7 @@ EN_FileSelect_CopyNameToStripes:
 ;---------------------------------------------------------------------------------------------------
 
 .next_character
-#_2CD648: LDA.l $7003D9,X
+#_2CD648: LDA.l $7003D5,X
 #_2CD64C: CLC
 #_2CD64D: ADC.w #$1800
 #_2CD650: STA.w $1002,Y
@@ -2389,7 +2390,7 @@ EN_FileSelect_DrawDeaths:
 
 #_2CD7E7: LDX.b $0E
 
-#_2CD7E9: LDA.l $700405,X
+#_2CD7E9: LDA.l $700401,X
 #_2CD7ED: CMP.w #$FFFF
 
 #_2CD7F0: BNE .continue
@@ -2540,6 +2541,7 @@ EN_FileSelect_DrawDeaths:
 #_2CD887: STA.b $02
 
 #_2CD889: RTS
+Module04_NameFile:
 EN_Module04_NameFile:
 #_2CD88A: LDA.b $11
 #_2CD88C: JSL JumpTableLong
@@ -2916,7 +2918,7 @@ EN_NameFile_DoTheNaming:
 #_2CDBA2: AND.w #$FFF0
 #_2CDBA5: ASL A
 #_2CDBA6: ORA.b $02
-#_2CDBA8: STA.l $7003D9,X
+#_2CDBA8: STA.l $7003D5,X
 
 #_2CDBAC: JSR EN_NameFile_DrawSelectedCharacter
 
@@ -2935,7 +2937,7 @@ EN_NameFile_DoTheNaming:
 #_2CDBB9: ADC.b $02
 #_2CDBBB: TAX
 
-#_2CDBBC: LDA.l $7003D9,X
+#_2CDBBC: LDA.l $7003D5,X
 #_2CDBC0: CMP.w #$00A9
 #_2CDBC3: BNE EN_InitializeSaveFile
 
@@ -2986,7 +2988,7 @@ EN_InitializeSaveFile:
 ;---------------------------------------------------------------------------------------------------
 
 #_2CDBF6: LDA.w #$55AA
-#_2CDBF9: STA.l $7003E1,X
+#_2CDBF9: JSL EN_StampNewFileTag
 
 ; Open the bomb walls for red rang hut and kak restock hut
 #_2CDBFD: LDA.w #$F000
@@ -3011,7 +3013,7 @@ EN_InitializeSaveFile:
 #_2CDC23: CMP.w #$0060 ; RTS
 #_2CDC26: BEQ .copy_next
 
-#_2CDC28: LDA.l $7003D9
+#_2CDC28: LDA.l $7003D5
 #_2CDC2C: CMP.w #$00AF
 #_2CDC2F: BNE .copy_next
 
@@ -3229,7 +3231,7 @@ EN_NameFile_DrawSelectedCharacter:
 #_2CDD49: STA.w $1004
 #_2CDD4C: STA.w $100A
 
-#_2CDD4F: LDA.l $7003D9,X
+#_2CDD4F: LDA.l $7003D5,X
 #_2CDD53: ORA.w #$1800
 #_2CDD56: STA.w $1006
 
@@ -3314,6 +3316,7 @@ EN_FancyBackgroundTileMap:
 
 #_2CE2A2: dw $5D13, $0100 ; VRAM $26BA | 2 bytes | Horizontal
 #_2CE2A6: dw $3594
+FileSelectTilemap:
 EN_FileSelectTilemap:
 #_2CE2A8: dw $6560, $1B00 ; VRAM $C0CA | 28 bytes | Horizontal
 #_2CE2AC: dw $180F, $180B, $1800, $1828, $1804, $1821, $18A9, $18A9
@@ -3372,6 +3375,7 @@ EN_FileSelectNamesTilemap:
 #_2CE44F: dw $18A9, $18A9, $18A9
 
 #_2CE455: db $FF ; end of stripes data
+FileSelectKILLFileTilemap:
 EN_FileSelectKILLFileTilemap:
 #_2CE456: dw $6560, $1700 ; VRAM $C0CA | 24 bytes | Horizontal
 #_2CE45A: dw $1804, $1821, $1800, $1822, $1804, $18A9, $180F, $180B
@@ -3438,6 +3442,7 @@ EN_KILLFile_BlankNameStripes:
 #_2CE635: dw $18A9, $18A9, $18A9
 
 #_2CE63B: db $FF ; end of stripes data
+FileSelectCopyFileTilemap:
 EN_FileSelectCopyFileTilemap:
 #_2CE63C: dw $6560, $1700 ; VRAM $C0CA | 24 bytes | Horizontal
 #_2CE640: dw $1802, $180E, $180F, $1828, $18A9, $18A9, $180F, $180B
@@ -3504,6 +3509,7 @@ EN_CopyFile_TargetHeaderStripes:
 #_2CE7AE: dw $18A9, $1891, $18A9, $18A9, $18A9, $18A9, $18A9, $18A9
 
 #_2CE7BE: db $FF ; end of stripes data
+NamePlayerTilemap:
 EN_NamePlayerTilemap:
 #_2CE7BF: dw $A410, $2A40 ; VRAM $2148 | 44 bytes | Fixed horizontal
 #_2CE7C3: dw $147F
@@ -3711,12 +3717,246 @@ EN_NamePlayerTilemap:
 #_2CED6B: dw $1894, $18A9, $18A9, $18A9, $1814, $181D, $1813
 
 #_2CED79: db $FF ; end of stripes data
+; [ENG-FS] Name-entry V-IRQ raster split (JP
+; NoIRQThread.not_mode7 + the $0128 name-entry case).
+EN_IRQActiveHandler:
+#_2CED7A: LDA.w TIMEUP
+
+#_2CED7D: LDA.w $0128
+#_2CED80: CMP.b #$01
+#_2CED82: BNE .default_split
+#_2CED84: LDA.b #$74
+#_2CED86: BRA .store_split
+.default_split
+#_2CED88: LDA.b #$38
+.store_split
+#_2CED8A: STA.w VTIMEL
+#_2CED8D: STZ.w VTIMEH
+
+#_2CED90: STZ.w HTIMEL
+#_2CED93: STZ.w HTIMEH
+
+; enable NMI, IRQ, auto joypad
+#_2CED96: LDA.b #$A1
+#_2CED98: STA.w NMITIMEN
+#_2CED9B: JML $00821B
+;===================================================================================================
+; [ENG-FS] New-file format tag, out-of-line so
+; InitializeSaveFile stays byte-neutral (a JSL replaces its
+; $55AA-marker STA -- same 4 bytes). A holds $55AA on entry.
+EN_StampNewFileTag:
+#_2CED9F: STA.l $7003E1,X    ; the $55AA marker (A still = $55AA)
+#_2CEDA3: LDA.w #$0006
+#_2CEDA6: STA.l $700410,X    ; our-format tag
+#_2CEDAA: RTL
+; In-place save migrator, packed into the file-select bank and invoked at boot
+; (see MigrateAtBoot / apply_base_edits). Any foreign save slot -- a US save,
+; or a vanilla Japanese save -- is converted to our 6-word-name-at-$3D5 format
+; so it loads and plays. A word at $410 tags ours ($0006); the vanilla erase
+; zeroes the whole slot, so a foreign save reads $0000 there. It scans all 6
+; slots (3 files x main+backup, $500-strided from $700000). Cheap to re-run:
+; only a slot with a $55AA marker but no $410 tag ($3E1 = JP-family / $3E5 =
+; US) pays the checksum + convert, once, then it is tagged and skipped. New
+; files are tagged in InitializeSaveFile.
+
+; Boot hook: bank_00 InitializeMemoryAndSRAM zeroes each main slot's $3E1 word
+; when it isn't the $55AA marker -- which a US save (marker at $3E5) always
+; trips, corrupting its checksum before the file-select ever runs. So migrate
+; here, BEFORE that check, via relocate_block at $0087EF (see apply_base_edits).
+; Y holds the routine's return address.
+EN_MigrateAtBoot:                  ; emitted EN_-namespaced -> EN_MigrateAtBoot
+#_2CEDAB: PHY
+#_2CEDAC: JSR EN_MigrateSaveSlots
+#_2CEDAF: PLY
+#_2CEDB0: LDA.l $7003E1                   ; displaced instruction from $0087EF (file-1 marker)
+#_2CEDB4: JML $0087F3                     ; resume bank_00's per-slot $55AA marker checks
+
+EN_MigrateSaveSlots:
+#_2CEDB8: PHP
+#_2CEDB9: REP #$30                        ; 16-bit A/X/Y throughout
+#_2CEDBB: STZ.b $00                       ; $00 = slot offset (0, $500, ... $1900)
+#_2CEDBD: LDX.w #$0006                    ; 6 slots
+.next_slot
+#_2CEDC0: PHX
+#_2CEDC1: JSR EN_MigrateOneSlot              ; migrates the slot at offset $00
+#_2CEDC4: LDA.b $00
+#_2CEDC6: CLC
+#_2CEDC7: ADC.w #$0500
+#_2CEDCA: STA.b $00
+#_2CEDCC: PLX
+#_2CEDCD: DEX
+#_2CEDCE: BNE .next_slot
+#_2CEDD0: PLP
+#_2CEDD1: RTS
+
+EN_MigrateOneSlot:                 ; $00 = slot offset
+#_2CEDD2: LDX.b $00
+#_2CEDD4: LDA.l $700410,X                ; our-format tag
+#_2CEDD8: BNE .done                       ; already ours -> nothing to do
+#_2CEDDA: LDA.l $7003E1,X                ; cheap marker check before the costly checksum
+#_2CEDDE: CMP.w #$55AA
+#_2CEDE1: BEQ .jp                         ; JP-family marker -> vanilla Japanese save
+#_2CEDE3: LDA.l $7003E5,X
+#_2CEDE7: CMP.w #$55AA
+#_2CEDEA: BEQ .us                         ; US marker
+#_2CEDEC: RTS                             ; no marker -> empty/unknown slot
+.jp
+#_2CEDED: JSR EN_SlotChecksumValid
+#_2CEDF0: BCC .done                       ; not a valid save
+#_2CEDF2: JSR EN_ConvertJP
+#_2CEDF5: BRA .stamp
+.us
+#_2CEDF7: JSR EN_SlotChecksumValid
+#_2CEDFA: BCC .done
+#_2CEDFC: JSR EN_ConvertUS
+.stamp
+#_2CEDFF: JSR EN_StampAndChecksum
+.done
+#_2CEE02: RTS
+
+EN_SlotChecksumValid:              ; $00=offset; carry set if slot sums to $5A5A
+#_2CEE03: LDX.b $00
+#_2CEE05: STZ.b $02                       ; running sum
+#_2CEE07: LDY.w #$0280                    ; all 640 words ($000-$4FE)
+.sum
+#_2CEE0A: LDA.l $700000,X
+#_2CEE0E: CLC
+#_2CEE0F: ADC.b $02
+#_2CEE11: STA.b $02
+#_2CEE13: INX
+#_2CEE14: INX
+#_2CEE15: DEY
+#_2CEE16: BNE .sum
+#_2CEE18: LDA.b $02
+#_2CEE1A: CMP.w #$5A5A
+#_2CEE1D: BEQ .valid
+#_2CEE1F: CLC
+#_2CEE20: RTS
+.valid
+#_2CEE21: SEC
+#_2CEE22: RTS
+
+EN_ConvertUS:                      ; US name+post-name: shift 4 bytes down, $3D9 -> $3D5
+#_2CEE23: LDX.b $00
+#_2CEE25: LDY.w #$0017                    ; 23 words: 6 name + 17 post-name (incl. the marker)
+.shift
+#_2CEE28: LDA.l $7003D9,X
+#_2CEE2C: STA.l $7003D5,X
+#_2CEE30: INX
+#_2CEE31: INX
+#_2CEE32: DEY
+#_2CEE33: BNE .shift
+#_2CEE35: RTS
+
+; Japanese name: keep it only if every glyph is an uppercase-Latin letter or
+; space (the sole characters shared by both fonts), remapped from the JP name
+; codes (A-Z = $AA-$C3, space $CC) to ours; else fall back to "Link  ". Reads
+; the 4-word JP field at $3D9 and writes our 6-word field at $3D5; writes land
+; 4 bytes below the reads and go forward, so each source word is consumed
+; before it's overwritten.
+EN_ConvertJP:
+#_2CEE36: STZ.b $04                       ; $04 = non-Latin flag (0 = keep the name)
+#_2CEE38: LDX.b $00
+#_2CEE3A: LDA.l $7003D9,X                ; JP name word 1
+#_2CEE3E: JSR EN_JPWordToOurWord
+#_2CEE41: STA.l $7003D5,X
+#_2CEE45: LDA.l $7003DB,X                ; word 2
+#_2CEE49: JSR EN_JPWordToOurWord
+#_2CEE4C: STA.l $7003D7,X
+#_2CEE50: LDA.l $7003DD,X                ; word 3
+#_2CEE54: JSR EN_JPWordToOurWord
+#_2CEE57: STA.l $7003D9,X
+#_2CEE5B: LDA.l $7003DF,X                ; word 4
+#_2CEE5F: JSR EN_JPWordToOurWord
+#_2CEE62: STA.l $7003DB,X
+#_2CEE66: LDA.w #$00A9                    ; trailing spaces (words 5-6)
+#_2CEE69: STA.l $7003DD,X
+#_2CEE6D: STA.l $7003DF,X
+#_2CEE71: LDA.b $04
+#_2CEE73: BNE .link                       ; a non-Latin glyph -> default name instead
+#_2CEE75: RTS
+.link                           ; vanilla kana (or any non-Latin) -> "Link  "
+#_2CEE76: LDX.b $00
+#_2CEE78: LDA.w #$000B                    ; L
+#_2CEE7B: STA.l $7003D5,X
+#_2CEE7F: LDA.w #$00C0                    ; i
+#_2CEE82: STA.l $7003D7,X
+#_2CEE86: LDA.w #$0047                    ; n
+#_2CEE89: STA.l $7003D9,X
+#_2CEE8D: LDA.w #$0044                    ; k
+#_2CEE90: STA.l $7003DB,X
+#_2CEE94: LDA.w #$00A9                    ; space
+#_2CEE97: STA.l $7003DD,X
+#_2CEE9B: STA.l $7003DF,X                ; space
+#_2CEE9F: RTS
+
+; One JP name word -> our name word. Decodes the nibble-spread store
+; (code = ((w>>1)&$FFF0)|(w&$0F)); space ($CC) and A-Z ($AA-$C3, with I at our
+; $5F) map via JPLatinToWord; anything else sets $04.
+EN_JPWordToOurWord:
+#_2CEEA0: PHA                             ; W
+#_2CEEA1: AND.w #$000F
+#_2CEEA4: STA.b $06                       ; low nibble
+#_2CEEA6: PLA                             ; W
+#_2CEEA7: LSR A
+#_2CEEA8: AND.w #$FFF0
+#_2CEEAB: ORA.b $06                       ; A = decoded JP code
+#_2CEEAD: CMP.w #$00CC                    ; space?
+#_2CEEB0: BNE .not_space
+#_2CEEB2: LDA.w #$00A9                    ; our space
+#_2CEEB5: RTS
+.not_space
+#_2CEEB6: CMP.w #$00AA                    ; < 'A'?
+#_2CEEB9: BCC .not_latin
+#_2CEEBB: CMP.w #$00C4                    ; > 'Z'?
+#_2CEEBE: BCS .not_latin
+#_2CEEC0: SEC
+#_2CEEC1: SBC.w #$00AA                    ; k = code - $AA
+#_2CEEC4: ASL A                           ; word index
+#_2CEEC5: PHX                             ; preserve slot offset (no long,Y form -- index with X)
+#_2CEEC6: TAX
+#_2CEEC7: LDA.l EN_JPLatinToWord,X
+#_2CEECB: PLX
+#_2CEECC: RTS
+.not_latin
+#_2CEECD: LDA.w #$0001
+#_2CEED0: STA.b $04                       ; fall back to the default name
+#_2CEED2: LDA.w #$00A9                    ; placeholder (the .link path overwrites it)
+#_2CEED5: RTS
+EN_JPLatinToWord:                  ; our stored word for JP letters A..Z
+#_2CEED6: dw $0000, $0001, $0002, $0003, $0004, $0005, $0006, $0007
+#_2CEEE6: dw $00AF, $0009, $000A, $000B, $000C, $000D, $000E, $000F
+#_2CEEF6: dw $0020, $0021, $0022, $0023, $0024, $0025, $0026, $0027
+#_2CEF06: dw $0028, $0029
+
+EN_StampAndChecksum:               ; tag ours + recompute SAVEICKSM ($5A5A - sum)
+#_2CEF0A: LDX.b $00
+#_2CEF0C: LDA.w #$0006
+#_2CEF0F: STA.l $700410,X                ; tag = 6-char variant
+#_2CEF13: STZ.b $02
+#_2CEF15: LDX.b $00
+#_2CEF17: LDY.w #$027F                    ; sum $000-$4FC (all but SAVEICKSM)
+.sum
+#_2CEF1A: LDA.l $700000,X
+#_2CEF1E: CLC
+#_2CEF1F: ADC.b $02
+#_2CEF21: STA.b $02
+#_2CEF23: INX
+#_2CEF24: INX
+#_2CEF25: DEY
+#_2CEF26: BNE .sum
+#_2CEF28: LDA.w #$5A5A
+#_2CEF2B: SEC
+#_2CEF2C: SBC.b $02
+#_2CEF2E: LDX.b $00
+#_2CEF30: STA.l $7004FE,X
+#_2CEF34: RTS
 
 
 ;===================================================================================================
-; FREE ROM: 0x1286
+; FREE ROM: 0x10CB
 ;===================================================================================================
-NULL_2CED7A:
-#_2CED7A: padbyte $FF
+NULL_2CEF35:
+#_2CEF35: padbyte $FF
 pad $2CFFFF
 #_2CFFFF: db $FF
